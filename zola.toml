@@ -1,0 +1,27 @@
+# The address the site will be served from.
+base_url = "https://blburkholder.github.io"
+title = "Brandon Lastname"
+description = "Brandon Lastname is a PhD candidate in Your Field at Your University."
+compile_sass = false
+build_search_index = false
+
+[extra]
+# Anything left as "" below is hidden on the page.
+role = "PhD candidate in Your Field, Your University"
+intro = "One or two plain sentences on what you study and why it matters, written for someone outside your field."
+email = "you@example.com"
+cv = "https://example.com/cv.pdf"          # or "/cv.pdf" after adding static/cv.pdf
+portrait = ""                              # e.g. "portrait.jpg" after adding static/portrait.jpg
+author_name = "B. Lastname"                # bolded wherever it appears in author lists
+
+[[extra.profiles]]
+name = "Google Scholar"
+url = "https://example.com/scholar"
+
+[[extra.profiles]]
+name = "ORCID"
+url = "https://example.com/orcid"
+
+[[extra.profiles]]
+name = "GitHub"
+url = "https://example.com/github"

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block body %}
+{% set research = load_data(path="data/research.toml") %}
+{% set cv = load_data(path="data/cv.toml") %}
+{% set me = config.extra %}
+{% set threads = research.threads %}
+{% set papers = research.papers %}
+
+<a class="visually-hidden-focusable" href="#research">Skip to research</a>
+
+<header class="container">
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#research">Research</a>
+    {% if cv.projects %}<a href="#projects">Projects</a>{% endif %}
+    {% if cv.teaching or cv.talks %}<a href="#teaching">Teaching</a>{% endif %}
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="row hero">
+    <div class="lg:col-7">
+      <h1 class="name">{{ config.title }}</h1>
+      <p class="role">{{ me.role }}</p>
+    </div>
+    <div class="lg:col-5">
+      <p class="intro">{{ me.intro }}</p>
+      <div class="d-flex flex-wrap gap-2">
+        {% if me.email %}<a class="btn btn-solid theme-primary" href="mailto:{{ me.email }}">Email me</a>{% endif %}
+        {% if me.cv %}<a class="btn btn-outline theme-primary" href="{{ me.cv }}">Read my CV</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="research" class="container" aria-labelledby="research-title">
+    <div class="map" style="--n: {{ threads | length }}">
+      <div class="bend" aria-hidden="true">
+        {% for t in threads %}
+        <i data-line="{{ t.id }}" style="--i: {{ loop.index0 }}; --c: light-dark({{ t.color }}, {{ t.color_dark }})"></i>
+        {% endfor %}
+      </div>
+
+      <h2 id="research-title" class="visually-hidden">Research</h2>
+
+      {% for t in threads %}
+      {% set pos = loop.index0 %}
+      <div class="stop question" data-threads="{{ t.id }}">
+        <div class="rails" aria-hidden="true">
+          {% for l in threads %}
+          <i class="line" data-line="{{ l.id }}" style="--i: {{ loop.index0 }}; --c: light-dark({{ l.color }}, {{ l.color_dark }})"></i>
+          {% endfor %}
+          <b class="dot" style="--i: {{ pos }}"></b>
+        </div>
+        <h3>{{ t.question }}</h3>
+        <button type="button" class="chip" data-filter="{{ t.id }}" aria-pressed="false" aria-label="Highlight papers: {{ t.name }}" hidden>Highlight papers</button>
+      </div>
+      {% endfor %}
+
+      <h3 class="visually-hidden">Publications</h3>
+      {% for p in papers %}
+      {% set rest = papers[loop.index:] %}
+      {% set_global lo = 99 %}
+      {% set_global hi = 0 %}
+      <article class="stop paper{% if p.kind is defined %} {{ p.kind }}{% endif %}" data-threads="{{ p.threads | join(sep=' ') }}">
+        <div class="rails" aria-hidden="true">
+          {% for t in threads %}
+            {% set here = t.id in p.threads %}
+            {% set_global later = false %}
+            {% for q in rest %}{% if t.id in q.threads %}{% set_global later = true %}{% endif %}{% endfor %}
+            {% if here %}
+              {% if loop.index0 < lo %}{% set_global lo = loop.index0 %}{% endif %}
+              {% set_global hi = loop.index0 %}
+            {% endif %}
+            {% if here or later %}
+          <i class="line{% if not later %} end{% endif %}" data-line="{{ t.id }}" style="--i: {{ loop.index0 }}; --c: light-dark({{ t.color }}, {{ t.color_dark }})"></i>
+            {% endif %}
+          {% endfor %}
+          {% if hi > lo %}<b class="bar" style="--i: {{ lo }}; --span: {{ hi - lo }}"></b>{% endif %}
+          {% for t in threads %}{% if t.id in p.threads %}<b class="dot" style="--i: {{ loop.index0 }}"></b>{% endif %}{% endfor %}
+        </div>
+
+        <p class="year">{{ p.year }}</p>
+        <div class="paper-body">
+          <h4>{{ p.title }}</h4>
+          {% if p.authors %}<p>{{ p.authors | replace(from=me.author_name, to="<strong>" ~ me.author_name ~ "</strong>") | safe }}</p>{% endif %}
+          <p>{{ p.venue }}</p>
+          {% if p.note is defined %}<p class="note">{{ p.note }}</p>{% endif %}
+          <p class="visually-hidden">Research threads: {% for t in threads %}{% if t.id in p.threads %}{{ t.name }}. {% endif %}{% endfor %}</p>
+          {% if p.links is defined %}
+          <p class="paper-links">{% for l in p.links %}<a href="{{ l.url }}" aria-label="{{ l.name }}: {{ p.title }}">{{ l.name }}</a>{% endfor %}</p>
+          {% endif %}
+          {% if p.abstract is defined or p.bibtex is defined %}
+          <details>
+            <summary>{% if p.abstract is defined %}Abstract{% if p.bibtex is defined %} and BibTeX{% endif %}{% else %}BibTeX{% endif %}</summary>
+            {% if p.abstract is defined %}<p>{{ p.abstract }}</p>{% endif %}
+            {% if p.bibtex is defined %}
+            <pre tabindex="0"><code>{{ p.bibtex | trim }}</code></pre>
+            <button type="button" class="btn btn-outline btn-sm theme-primary" data-copy hidden>Copy BibTeX</button>
+            {% endif %}
+          </details>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if cv.projects %}
+  <section id="projects" class="container band" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <div class="row g-6">
+      {% for p in cv.projects %}
+      <div class="md:col-4">
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.text }}</p>
+        {% if p.url %}<a href="{{ p.url }}" aria-label="{{ p.link }}: {{ p.name }}">{{ p.link }}</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if cv.teaching or cv.talks %}
+  <section id="teaching" class="container band">
+    <div class="row g-6">
+      {% if cv.teaching %}
+      <div class="md:col-6">
+        <h2>Teaching</h2>
+        {% set entries = cv.teaching %}{% include "entries.html" %}
+      </div>
+      {% endif %}
+      {% if cv.talks %}
+      <div class="md:col-6">
+        <h2>Talks</h2>
+        {% set entries = cv.talks %}{% include "entries.html" %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="about" class="container band" aria-labelledby="about-title">
+    <div class="row g-6">
+      <div class="lg:col-7">
+        <h2 id="about-title">About</h2>
+        {% if me.portrait %}<img class="portrait" src="{{ get_url(path=me.portrait) }}" alt="Portrait of {{ config.title }}">{% endif %}
+        <div class="prose">{{ section.content | safe }}</div>
+      </div>
+      {% if cv.education %}
+      <div class="lg:col-5">
+        <h2>Education</h2>
+        {% set entries = cv.education %}{% include "entries.html" %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    {% if me.email %}<a class="footer-email" href="mailto:{{ me.email }}">{{ me.email }}</a>{% endif %}
+    <p class="profiles">{% for p in me.profiles %}<a href="{{ p.url }}" rel="me">{{ p.name }}</a>{% endfor %}</p>
+  </div>
+</footer>
+<script src="{{ get_url(path='js/site.js', cachebust=true) }}" defer></script>
+{% endblock %}

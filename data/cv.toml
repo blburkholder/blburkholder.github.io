@@ -1,0 +1,50 @@
+# Everything here is placeholder text. Delete any block you don't need;
+# a section with no entries disappears from the page and the menu.
+
+[[projects]]
+name = "Software package"
+text = "What it does, who uses it, and which paper it came from."
+url = "https://example.com/project-1"
+link = "Source code"
+
+[[projects]]
+name = "Dataset"
+text = "What was collected, how much of it there is, and the terms for using it."
+url = "https://example.com/project-2"
+link = "Download"
+
+[[projects]]
+name = "Side project"
+text = "Something that shows how you work outside of a paper."
+url = "https://example.com/project-3"
+link = "Visit"
+
+[[teaching]]
+year = "2026"
+title = "Course title"
+detail = "Teaching assistant, Your University"
+
+[[teaching]]
+year = "2025"
+title = "Another course title"
+detail = "Guest lecturer, Your University"
+
+[[talks]]
+year = "2026"
+title = "Title of an invited talk"
+detail = "Seminar or venue, City"
+
+[[talks]]
+year = "2025"
+title = "Title of a conference talk"
+detail = "Conference, City"
+
+[[education]]
+year = "2023 to now"
+title = "PhD, Your Field"
+detail = "Your University"
+
+[[education]]
+year = "2023"
+title = "BSc, Your Field"
+detail = "Previous University"

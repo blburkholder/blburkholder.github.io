@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ config.title }}{% endblock %}
+{% block body %}
+<main class="container py-9">
+  <h1 class="name">No page here</h1>
+  <p class="intro">The address may have changed. Everything on this site is on one page.</p>
+  <a class="btn btn-solid theme-primary" href="{{ config.base_url }}">Go to the home page</a>
+</main>
+{% endblock %}

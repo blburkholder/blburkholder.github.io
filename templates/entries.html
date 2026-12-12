@@ -1,0 +1,5 @@
+<ul class="entries">
+  {% for e in entries %}
+  <li><span class="when">{{ e.year }}</span><span><strong>{{ e.title }}</strong><br>{{ e.detail }}</span></li>
+  {% endfor %}
+</ul>

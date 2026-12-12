@@ -1,0 +1,89 @@
+# The map on the home page is drawn from this file.
+#
+# [[threads]]  one coloured line each. Two to four works best.
+#              `color` is used on the light theme, `color_dark` on the dark one.
+# [[papers]]   one station each, NEWEST FIRST. `threads` lists the lines it sits on.
+#              A line ends at the oldest paper that uses it.
+#
+# Everything here is placeholder text.
+
+[[threads]]
+id = "first"
+name = "First thread"
+question = "What is the first question your research tries to answer?"
+color = "#2448d8"
+color_dark = "#7d98ff"
+
+[[threads]]
+id = "second"
+name = "Second thread"
+question = "What is the second, and how does it follow from the first?"
+color = "#d3226b"
+color_dark = "#ff76aa"
+
+[[threads]]
+id = "third"
+name = "Third thread"
+question = "What is the third, perhaps the method the others depend on?"
+color = "#c47a00"
+color_dark = "#f2b03d"
+
+[[papers]]
+kind = "dissertation"
+title = "Working title of your dissertation"
+authors = ""
+venue = "Dissertation, advised by Prof. Advisor Name"
+year = "In progress"
+threads = ["first", "second", "third"]
+abstract = "Two or three sentences on the argument that ties the threads together, and what the finished dissertation will show."
+
+[[papers]]
+title = "Title of your newest paper, written out in full as it appears in print"
+authors = "B. Lastname, C. Coauthor, A. Advisor"
+venue = "Journal or Conference Name"
+year = "2026"
+threads = ["first", "second"]
+abstract = "Paste the abstract here. Readers open it from the publication list, so there is no need to shorten it."
+bibtex = """
+@article{lastname2026title,
+  title   = {Title of your newest paper},
+  author  = {Lastname, Brandon and Coauthor, C. and Advisor, A.},
+  journal = {Journal or Conference Name},
+  year    = {2026}
+}"""
+links = [
+  { name = "PDF", url = "https://example.com/paper-1.pdf" },
+  { name = "DOI", url = "https://example.com/doi-1" },
+  { name = "Code", url = "https://example.com/code-1" },
+]
+
+[[papers]]
+title = "Title of a methods paper"
+authors = "C. Coauthor, B. Lastname, A. Advisor"
+venue = "Workshop or Conference Name"
+year = "2025"
+threads = ["third"]
+abstract = "Paste the abstract here."
+links = [{ name = "PDF", url = "https://example.com/paper-2.pdf" }]
+
+[[papers]]
+title = "Title of a paper that applies the method to your second question"
+authors = "B. Lastname, A. Advisor"
+venue = "Journal or Conference Name"
+year = "2025"
+note = "Awards or distinctions go here"
+threads = ["second", "third"]
+abstract = "Paste the abstract here."
+links = [
+  { name = "PDF", url = "https://example.com/paper-3.pdf" },
+  { name = "Data", url = "https://example.com/data-3" },
+]
+
+[[papers]]
+title = "Title of the first paper of your PhD"
+authors = "B. Lastname, D. Coauthor, A. Advisor"
+venue = "Conference Name"
+year = "2024"
+threads = ["first"]
+abstract = "Paste the abstract here."
+links = [{ name = "PDF", url = "https://example.com/paper-4.pdf" }]
