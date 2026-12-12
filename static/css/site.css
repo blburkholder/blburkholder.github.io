@@ -192,7 +192,7 @@
   .when { color: var(--quiet); font-variant-numeric: tabular-nums; }
   .prose { max-width: 36em; font-size: 1.125rem; }
   .prose p { margin: 0 0 1rem; }
-  .portrait { width: min(100%, 220px); margin-bottom: 1.5rem; border-radius: 12px; }
+  .portrait { width: min(100%, 360px); height: auto; margin-bottom: 1.5rem; border-radius: 12px; }
 
   .site-footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 3rem; color: var(--ground); background: var(--ink); }
   .site-footer a { color: inherit; }

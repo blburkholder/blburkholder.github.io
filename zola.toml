@@ -11,7 +11,7 @@ role = "NASA Goddard Space Flight Center\nUniversity of Maryland Baltimore Count
 intro = "Space weather, space plasmas, and planetary magnetospheres. Unraveling the fundamental physics of solar wind-magnetosphere interactions to improve space weather forecasts."
 email = "burkbran@umbc.edu"
 cv = "/cv.pdf"                            # the file is static/cv.pdf
-portrait = ""                              # e.g. "portrait.jpg" after adding static/portrait.jpg
+portrait = "portrait.jpg"                    # the file is static/portrait.jpg
 author_name = "B. L. Burkholder"             # bolded wherever it appears in author lists
 
 [[extra.profiles]]
