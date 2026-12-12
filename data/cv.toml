@@ -25,6 +25,11 @@ url = "https://doi.org/10.1029/2026JA035059"
 link = "Read the May 2024 storm paper"
 
 [[teaching]]
+year = "Spring 2027"
+title = "MS120 Technical Calculus II"
+detail = "Instructor, Maine Maritime Academy"
+
+[[teaching]]
 year = "Fall 2026"
 title = "CS151 Intro to Engineering Programming"
 detail = "Instructor, Maine Maritime Academy"

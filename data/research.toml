@@ -43,13 +43,14 @@ venue = "In preparation for Journal of Geophysical Research: Space Physics"
 year = "In prep"
 threads = ["earth"]
 
-# The DOI on the CV, 10.1029/2026JA035673, did not resolve on 2026-12-12.
-# Once it does, add: links = [{ name = "DOI", url = "https://doi.org/10.1029/2026JA035673" }]
+# Accepted, not yet published. Once the DOI works, delete the note and add:
+# links = [{ name = "DOI", url = "https://doi.org/10.1029/2026JA035673" }]
 [[papers]]
 title = "Measuring the Day-side Magnetopause Reconnection Rate with Simulated Cusp Electron Dispersions during Quiet- and Storm-Time"
 authors = "B. L. Burkholder, L.-J. Chen, D. E. da Silva, K. Nykyri, J. Dorelli, H. K. Connor, I. DesJardin, J. Halekas, D. M. Miles, B. Powers, C. Feltman, K. Pham"
 venue = "Journal of Geophysical Research: Space Physics"
 year = "2026"
+note = "Accepted, not yet published"
 threads = ["earth", "storms"]
 
 [[papers]]
