@@ -9,7 +9,7 @@
   <meta property="og:description" content="{{ config.description }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ config.base_url }}">
-  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg', cachebust=true) }}">
   <link rel="preload" href="{{ get_url(path='fonts/overpass-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ get_url(path='vendor/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) }}">

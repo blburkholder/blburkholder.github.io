@@ -51,13 +51,34 @@
   .btn { --bs-btn-border-radius: 999px; --bs-btn-padding-x: 1.15rem; padding-top: .5rem; font-weight: 600; }
   .container { max-width: 1140px; padding-inline: 1.25rem; }
 
+  /* Aurora behind the top of the page. Kept faint so the text stays readable. */
+  body { isolation: isolate; }
+  .aurora {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: clamp(260px, 34vw, 420px);
+    overflow: hidden;
+    opacity: .55;
+    pointer-events: none;
+  }
+  .aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0 -10%;
+    background: url("../aurora.svg") center / 100% 100% no-repeat;
+  }
+  @media (prefers-color-scheme: dark) { .aurora { opacity: .5; } }
+
   .site-nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: .25rem clamp(.9rem, 4vw, 1.5rem);
     padding-block: 1.5rem;
     font-weight: 600;
   }
+  .logo { width: clamp(44px, 12vw, 64px); height: auto; }
   .site-nav a { padding-block: .25rem; text-decoration: none; }
   .site-nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 
@@ -182,6 +203,8 @@
   /* The lines run in from the right once, on load. */
   @media (prefers-reduced-motion: no-preference) {
     .bend i { animation: arrive .9s cubic-bezier(.3, 0, .1, 1) backwards; animation-delay: calc(var(--i) * 90ms); }
+    .aurora::before { animation: sway 16s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: translateX(-2%) skewX(-3deg); opacity: .75; } to { transform: translateX(2%) skewX(3deg); opacity: 1; } }
     @keyframes arrive { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
   }
   @media (prefers-reduced-motion: reduce) {
