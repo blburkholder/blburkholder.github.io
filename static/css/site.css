@@ -69,7 +69,7 @@
     line-height: .92;
     letter-spacing: -.035em;
   }
-  .role { margin: 0; font-size: 1.25rem; color: var(--quiet); }
+  .role { margin: 0; font-size: 1.25rem; color: var(--quiet); white-space: pre-line; }
   .intro { max-width: 34em; margin-bottom: 1.25rem; font-size: 1.25rem; line-height: 1.45; }
 
   /* ---- The map ---- */

@@ -4,86 +4,210 @@
 #              `color` is used on the light theme, `color_dark` on the dark one.
 # [[papers]]   one station each, NEWEST FIRST. `threads` lists the lines it sits on.
 #              A line ends at the oldest paper that uses it.
+#              Optional: abstract, bibtex, note, links.
 #
-# Everything here is placeholder text.
+# First-author papers only. The co-authored ones are in static/cv.pdf.
 
 [[threads]]
-id = "first"
-name = "First thread"
-question = "What is the first question your research tries to answer?"
+id = "solarwind"
+name = "Solar wind"
+question = "How is the solar wind structured on its way out from the Sun?"
+color = "#c47a00"
+color_dark = "#f2b03d"
+
+[[threads]]
+id = "earth"
+name = "Magnetopause and cusps"
+question = "How does the solar wind get through Earth's magnetic boundary?"
 color = "#2448d8"
 color_dark = "#7d98ff"
 
 [[threads]]
-id = "second"
-name = "Second thread"
-question = "What is the second, and how does it follow from the first?"
+id = "storms"
+name = "Storms and space weather"
+question = "What changes during geomagnetic storms, and how can we forecast space weather better?"
 color = "#d3226b"
 color_dark = "#ff76aa"
 
 [[threads]]
-id = "third"
-name = "Third thread"
-question = "What is the third, perhaps the method the others depend on?"
-color = "#c47a00"
-color_dark = "#f2b03d"
+id = "planets"
+name = "Other planets"
+question = "How do the magnetospheres of other planets compare with Earth's?"
+color = "#12805c"
+color_dark = "#4fcf9f"
 
 [[papers]]
-kind = "dissertation"
-title = "Working title of your dissertation"
-authors = ""
-venue = "Dissertation, advised by Prof. Advisor Name"
-year = "In progress"
-threads = ["first", "second", "third"]
-abstract = "Two or three sentences on the argument that ties the threads together, and what the finished dissertation will show."
+title = "Comparing the Reconnection Rate Calculated from an Ion and Electron Dispersion During a TRACERS Cusp Encounter"
+authors = "B. L. Burkholder, L.-J. Chen, I. DesJardin, S. Henderson, J. Halekas, D. da Silva, H. Connor, D. M. Miles, B. Powers, C. Feltman, R. Roglans, J. Bonnell, J. Dorelli, L. Holappa"
+venue = "In preparation for Journal of Geophysical Research: Space Physics"
+year = "In prep"
+threads = ["earth"]
 
+# The DOI on the CV, 10.1029/2026JA035673, did not resolve on 2026-12-12.
+# Once it does, add: links = [{ name = "DOI", url = "https://doi.org/10.1029/2026JA035673" }]
 [[papers]]
-title = "Title of your newest paper, written out in full as it appears in print"
-authors = "B. Lastname, C. Coauthor, A. Advisor"
-venue = "Journal or Conference Name"
+title = "Measuring the Day-side Magnetopause Reconnection Rate with Simulated Cusp Electron Dispersions during Quiet- and Storm-Time"
+authors = "B. L. Burkholder, L.-J. Chen, D. E. da Silva, K. Nykyri, J. Dorelli, H. K. Connor, I. DesJardin, J. Halekas, D. M. Miles, B. Powers, C. Feltman, K. Pham"
+venue = "Journal of Geophysical Research: Space Physics"
 year = "2026"
-threads = ["first", "second"]
-abstract = "Paste the abstract here. Readers open it from the publication list, so there is no need to shorten it."
-bibtex = """
-@article{lastname2026title,
-  title   = {Title of your newest paper},
-  author  = {Lastname, Brandon and Coauthor, C. and Advisor, A.},
-  journal = {Journal or Conference Name},
-  year    = {2026}
-}"""
-links = [
-  { name = "PDF", url = "https://example.com/paper-1.pdf" },
-  { name = "DOI", url = "https://example.com/doi-1" },
-  { name = "Code", url = "https://example.com/code-1" },
-]
+threads = ["earth", "storms"]
 
 [[papers]]
-title = "Title of a methods paper"
-authors = "C. Coauthor, B. Lastname, A. Advisor"
-venue = "Workshop or Conference Name"
+title = "Enhancement of Magnetic Flux Transferred to the Magnetotail Due to a Storm-Time Kelvin-Helmholtz Instability"
+authors = "B. L. Burkholder, K. Nykyri, X. Ma, L. Holappa, H. Gurram, R. C. Rice, D. Sibeck, D. K. V. Radhakrishnan"
+venue = "Geophysical Research Letters"
+year = "2026"
+threads = ["earth", "storms"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2026GL125752" }]
+
+[[papers]]
+title = "The Range of Electron Plasma Temperature and Density at Lunar Orbit"
+authors = "B. L. Burkholder, L.-J. Chen, J. Halekas, D. Sibeck, K. Nykyri, M. Romano, M. Sarantos, G. Collinson, D. Gershman, E. Juelfs"
+venue = "The Astrophysical Journal"
+year = "2026"
+threads = ["solarwind", "earth"]
+links = [{ name = "DOI", url = "https://doi.org/10.3847/1538-4357/ae8f2f" }]
+
+[[papers]]
+title = "The Day-Side Magnetic Reconnection Rate and Cusp Ion Dispersion During the May 2024 Geomagnetic Storm"
+authors = "B. L. Burkholder, Y. Zou, L.-J. Chen, D. E. da Silva, K. Nykyri, X. Ma, I. DesJardin, Y.-M. Huang, J. Dorelli, N. Bessho, S. Merkin, A. Chartier, K. Sorathia, K. Pham, S. G. Shepherd"
+venue = "Journal of Geophysical Research: Space Physics"
+year = "2026"
+threads = ["earth", "storms"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2026JA035059" }]
+
+[[papers]]
+title = "Simulated Cusp Ion Dispersions and the Day-side Magnetopause Reconnection Rate"
+authors = "B. L. Burkholder, L.-J. Chen, J. Dorelli, X. Ma, D. da Silva, I. DesJardin, Y.-M. Huang, N. Bessho, K. A. Sorathia"
+venue = "Frontiers in Astronomy and Space Sciences"
 year = "2025"
-threads = ["third"]
-abstract = "Paste the abstract here."
-links = [{ name = "PDF", url = "https://example.com/paper-2.pdf" }]
+threads = ["earth"]
+links = [{ name = "DOI", url = "https://doi.org/10.3389/fspas.2025.1704328" }]
 
 [[papers]]
-title = "Title of a paper that applies the method to your second question"
-authors = "B. Lastname, A. Advisor"
-venue = "Journal or Conference Name"
+title = "Field-Aligned Currents and Auroral Precipitation During the Terrestrial Alfvén Wing State"
+authors = "B. L. Burkholder, L.-J. Chen, D. Lin, S. K. Vines, K. A. Sorathia, C. F. Bowers"
+venue = "Geophysical Research Letters"
 year = "2025"
-note = "Awards or distinctions go here"
-threads = ["second", "third"]
-abstract = "Paste the abstract here."
-links = [
-  { name = "PDF", url = "https://example.com/paper-3.pdf" },
-  { name = "Data", url = "https://example.com/data-3" },
-]
+threads = ["earth", "storms"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2025GL115910" }]
 
 [[papers]]
-title = "Title of the first paper of your PhD"
-authors = "B. Lastname, D. Coauthor, A. Advisor"
-venue = "Conference Name"
+title = "Mach Number Scaling of Foreshock Magnetic Fluctuations at Quasi-parallel Bow Shocks and Their Role in Magnetospheric Driving Throughout the Solar System"
+authors = "B. L. Burkholder, L.-J. Chen, K. Nykyri, N. Romanelli, M. Sarantos, D. Sibeck, J. Verniero, G. A. DiBraccio, D. Gershman, M. Lindberg, E. Kincade"
+venue = "The Astrophysical Journal"
+year = "2025"
+threads = ["solarwind", "planets"]
+links = [{ name = "DOI", url = "https://doi.org/10.3847/1538-4357/ada440" }]
+
+[[papers]]
+title = "Overlapping Cusp Ion Dispersions Formed by Flux Ropes on the Day-side Magnetopause"
+authors = "B. L. Burkholder, Y. Girma, A. Porter, L.-J. Chen, J. Dorelli, X. Ma, D. da Silva, H. Connor, S. Petrinec"
+venue = "Frontiers in Astronomy and Space Sciences"
 year = "2024"
-threads = ["first"]
-abstract = "Paste the abstract here."
-links = [{ name = "PDF", url = "https://example.com/paper-4.pdf" }]
+threads = ["earth"]
+links = [{ name = "DOI", url = "https://doi.org/10.3389/fspas.2024.1430966" }]
+
+[[papers]]
+title = "Global Magnetic Reconnection During Sustained Sub-Alfvénic Solar Wind Driving"
+authors = "B. L. Burkholder, L.-J. Chen, M. Sarantos, D. J. Gershman, M. R. Argall, Y. Chen, C. Dong, V. Wilder, O. Le Contel, H. Gurram"
+venue = "Geophysical Research Letters"
+year = "2024"
+threads = ["earth", "storms"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2024GL108311" }]
+
+[[papers]]
+title = "Heliocentric Distance and Solar Activity Dependence of Sustained Quasi-radial Interplanetary Magnetic Field Occurrence"
+authors = "B. L. Burkholder, L.-J. Chen, N. Romanelli, D. Sibeck, J. Verniero, G. A. DiBraccio, D. Gershman, M. Sarantos"
+venue = "The Astrophysical Journal"
+year = "2023"
+threads = ["solarwind"]
+links = [{ name = "DOI", url = "https://doi.org/10.3847/1538-4357/ace328" }]
+
+[[papers]]
+title = "The Complexity of the Day-side X-line During Southward Interplanetary Magnetic Field"
+authors = "B. L. Burkholder, L.-J. Chen, K. Sorathia, A. Sciola, S. Merkin, K. J. Trattner, D. Gershman, X. Ma, H. Connor"
+venue = "Frontiers in Astronomy and Space Sciences"
+year = "2023"
+threads = ["earth"]
+links = [{ name = "DOI", url = "https://doi.org/10.3389/fspas.2023.1175697" }]
+
+[[papers]]
+title = "MMS Observations of Storm-Time Magnetopause Boundary Layers in the Vicinity of the Southern Cusp"
+authors = "B. L. Burkholder, L.-J. Chen, S. Fuselier, D. Gershman, C. Schiff, J. Shuster, Y. Zou, B. M. Walsh, P. Reiff, S. Petrinec, A. Sciola"
+venue = "Geophysical Research Letters"
+year = "2022"
+threads = ["earth", "storms"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2022GL101231" }]
+
+[[papers]]
+title = "A Regional Classification of Time Spectral Amplitudes in Total Electron Content: Southeastern United States During Solar Cycle 24"
+authors = "B. L. Burkholder, R. Cuellar, K. Nykyri, X. Ma, S. Debchoudhury"
+venue = "Frontiers in Astronomy and Space Sciences"
+year = "2022"
+threads = ["storms"]
+links = [{ name = "DOI", url = "https://doi.org/10.3389/fspas.2022.1040082" }]
+
+[[papers]]
+title = "The Structure of the Cusp Diamagnetic Cavity and Test Particle Energization in the GAMERA Global MHD Simulation"
+authors = "B. L. Burkholder, K. Nykyri, X. Ma, K. Sorathia, A. Michael, A. Otto, V. Merkin"
+venue = "Journal of Geophysical Research: Space Physics"
+year = "2021"
+threads = ["earth"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2021JA029738" }]
+
+[[papers]]
+title = "Magnetospheric Multiscale Statistics of High Energy Electrons Trapped in Diamagnetic Cavities"
+authors = "B. L. Burkholder, K. Nykyri, X. Ma"
+venue = "Journal of Geophysical Research: Space Physics"
+year = "2020"
+threads = ["earth"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2020JA028341" }]
+
+[[papers]]
+title = "Magnetospheric Multiscale Observation of an Electron Diffusion Region at High Latitudes"
+authors = "B. L. Burkholder, K. Nykyri, X. Ma, R. Rice, S. A. Fuselier, K. J. Trattner, K. R. Pritchard, J. L. Burch, S. M. Petrinec"
+venue = "Geophysical Research Letters"
+year = "2020"
+threads = ["earth"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2020GL087268" }]
+
+[[papers]]
+title = "Use of the L1 Constellation as a Multispacecraft Solar Wind Monitor"
+authors = "B. L. Burkholder, K. Nykyri, X. Ma"
+venue = "Journal of Geophysical Research: Space Physics"
+year = "2020"
+threads = ["solarwind", "storms"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2020JA027978" }]
+
+[[papers]]
+title = "Identifying Active Kelvin-Helmholtz Vortices on Saturn's Magnetopause Boundary"
+authors = "B. L. Burkholder, P. A. Delamere, J. R. Johnson, C.-S. Ng"
+venue = "Geophysical Research Letters"
+year = "2020"
+threads = ["planets"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2019GL084206" }]
+
+[[papers]]
+title = "Magnetic Reconnection of Solar Flux Tubes and Coronal Reconnection Signatures in the Solar Wind at 1 AU"
+authors = "B. L. Burkholder, A. Otto"
+venue = "Journal of Geophysical Research: Space Physics"
+year = "2019"
+threads = ["solarwind"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2019JA027114" }]
+
+[[papers]]
+title = "Magnetic Connectivity in the Corona as a Source of Structure in the Solar Wind"
+authors = "B. L. Burkholder, A. Otto, P. A. Delamere, J. E. Borovsky"
+venue = "Journal of Geophysical Research: Space Physics"
+year = "2018"
+threads = ["solarwind"]
+links = [{ name = "DOI", url = "https://doi.org/10.1029/2018JA026132" }]
+
+[[papers]]
+title = "Local Time Asymmetry of Saturn's Magnetosheath Flows"
+authors = "B. L. Burkholder, P. A. Delamere, X. Ma, M. F. Thomsen, R. J. Wilson, F. Bagenal"
+venue = "Geophysical Research Letters"
+year = "2017"
+threads = ["planets"]
+links = [{ name = "DOI", url = "https://doi.org/10.1002/2017GL073031" }]

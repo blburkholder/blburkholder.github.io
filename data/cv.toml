@@ -1,50 +1,55 @@
-# Everything here is placeholder text. Delete any block you don't need;
-# a section with no entries disappears from the page and the menu.
+# Delete any block you don't need; a section with no entries disappears
+# from the page and the menu. To bring back the Talks section, add blocks like:
+#
+# [[talks]]
+# year = "2026"
+# title = "Title of the talk"
+# detail = "Seminar or conference, City"
 
 [[projects]]
-name = "Software package"
-text = "What it does, who uses it, and which paper it came from."
-url = "https://example.com/project-1"
-link = "Source code"
+name = "TRACERS student rocket"
+text = "Lead modeler for the student sounding rocket of the Tandem Reconnection and Cusp Electrodynamics Reconnaissance Satellites (TRACERS) mission."
+url = "https://doi.org/10.1007/s11214-025-01192-4"
+link = "Read the paper"
 
 [[projects]]
-name = "Dataset"
-text = "What was collected, how much of it there is, and the terms for using it."
-url = "https://example.com/project-2"
-link = "Download"
+name = "Magnetospheric Multiscale (MMS)"
+text = "Member of the Science Working Team, and Scientist-in-the-Loop since 2022. Principal investigator on MMS Early Career Awards in 2022 and 2024."
+url = ""
+link = ""
 
 [[projects]]
-name = "Side project"
-text = "Something that shows how you work outside of a paper."
-url = "https://example.com/project-3"
-link = "Visit"
+name = "Global magnetosphere modeling with MAGE"
+text = "Simulating Earth's magnetosphere during geomagnetic storms with the Multiscale Atmosphere-Geospace Environment (MAGE) model, including the storms of April 2023, May 2024, and October 2024."
+url = "https://doi.org/10.1029/2026JA035059"
+link = "Read the May 2024 storm paper"
 
 [[teaching]]
-year = "2026"
-title = "Course title"
-detail = "Teaching assistant, Your University"
+year = "Fall 2026"
+title = "CS151 Intro to Engineering Programming"
+detail = "Instructor, Maine Maritime Academy"
 
 [[teaching]]
-year = "2025"
-title = "Another course title"
-detail = "Guest lecturer, Your University"
+year = "Fall 2026"
+title = "MS101 Precalculus"
+detail = "Instructor, Maine Maritime Academy"
 
-[[talks]]
-year = "2026"
-title = "Title of an invited talk"
-detail = "Seminar or venue, City"
+[[teaching]]
+year = "Spring 2021"
+title = "Engineering Physics 455 Quantum Mechanics"
+detail = "Teaching assistant, Embry-Riddle Aeronautical University"
 
-[[talks]]
-year = "2025"
-title = "Title of a conference talk"
-detail = "Conference, City"
-
-[[education]]
-year = "2023 to now"
-title = "PhD, Your Field"
-detail = "Your University"
+[[teaching]]
+year = "2015 to 2016"
+title = "Intro Physics Lab I and II"
+detail = "Teaching assistant, University of Alaska Fairbanks"
 
 [[education]]
-year = "2023"
-title = "BSc, Your Field"
-detail = "Previous University"
+year = "2019"
+title = "PhD, Space Physics"
+detail = "University of Alaska Fairbanks"
+
+[[education]]
+year = "2015"
+title = "BSc, Physics, minor in Computer Science"
+detail = "Clemson University"

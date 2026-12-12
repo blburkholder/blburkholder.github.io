@@ -1,27 +1,23 @@
 # The address the site will be served from.
 base_url = "https://blburkholder.github.io"
-title = "Brandon Lastname"
-description = "Brandon Lastname is a PhD candidate in Your Field at Your University."
+title = "Brandon Burkholder"
+description = "Brandon Burkholder, NASA Goddard Space Flight Center and University of Maryland Baltimore County."
 compile_sass = false
 build_search_index = false
 
 [extra]
 # Anything left as "" below is hidden on the page.
-role = "PhD candidate in Your Field, Your University"
-intro = "One or two plain sentences on what you study and why it matters, written for someone outside your field."
-email = "you@example.com"
-cv = "https://example.com/cv.pdf"          # or "/cv.pdf" after adding static/cv.pdf
+role = "NASA Goddard Space Flight Center\nUniversity of Maryland Baltimore County"   # \n starts a new line
+intro = "Space weather, space plasmas, and planetary magnetospheres. Unraveling the fundamental physics of solar wind-magnetosphere interactions to improve space weather forecasts."
+email = "burkbran@umbc.edu"
+cv = "/cv.pdf"                            # the file is static/cv.pdf
 portrait = ""                              # e.g. "portrait.jpg" after adding static/portrait.jpg
-author_name = "B. Lastname"                # bolded wherever it appears in author lists
+author_name = "B. L. Burkholder"             # bolded wherever it appears in author lists
 
 [[extra.profiles]]
 name = "Google Scholar"
-url = "https://example.com/scholar"
+url = "https://scholar.google.com/citations?user=O5wUepQAAAAJ&hl=en"
 
 [[extra.profiles]]
 name = "ORCID"
-url = "https://example.com/orcid"
-
-[[extra.profiles]]
-name = "GitHub"
-url = "https://example.com/github"
+url = "https://orcid.org/0000-0001-8702-5806"
